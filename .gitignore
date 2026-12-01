@@ -1,0 +1,17 @@
+# Local Python environments and packaging intermediates
+.venv/
+.venv-*/
+venv/
+build/
+__pycache__/
+*.py[cod]
+*.spec
+
+# Editor configuration and local settings
+.idea/
+.vscode/
+.env
+.env.*
+
+# Generated analysis output
+elf_layout_output/
