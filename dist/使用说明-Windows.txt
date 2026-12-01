@@ -1,0 +1,37 @@
+﻿Eanaly — Windows 64 位单文件可执行版
+
+适用：64 位 Windows 10 / Windows 11（Intel / AMD）。
+无需安装 Python、pip 或 pyelftools，下载解压即可使用。
+
+方法一：双击运行
+把要分析的一个 .elf 文件放在 eanaly.exe 和 run.bat 旁边，双击 run.bat。
+脚本会保留运行窗口，便于查看结果或错误提示。
+也可以把 .elf 文件拖放到 run.bat 上运行。
+
+方法二：在 PowerShell 中运行
+在 eanaly.exe 所在目录打开 PowerShell，执行：
+   .\eanaly.exe "C:\你的固件目录\firmware.elf"
+
+也可以指定一个只包含一个 .elf 文件的目录：
+   .\eanaly.exe "C:\你的固件目录"
+
+不传参数时，会先查找当前目录的 *.elf；如果没有，再递归查找当前
+目录下 build 文件夹内的 *.elf。多个候选文件需要明确指定目标。
+
+输出位置
+   当前工作目录\elf_layout_output\sections.csv
+   当前工作目录\elf_layout_output\symbols.csv
+symbols.csv 在目标 ELF 存在可导出的符号时生成。
+通过 run.bat 启动时，结果会保存到 run.bat 所在目录的 elf_layout_output。
+
+文件说明
+   eanaly.exe   完整程序，运行依赖已全部打包在内。
+   run.bat      双击 / 拖放启动脚本，可选。
+   SHA256SUMS   eanaly.exe 的 SHA-256 校验值。
+
+打包与验证
+日期：2026-12-01
+Python 3.14.10 / PyInstaller 6.22.3 / pyelftools 0.33。
+原始 eanaly.py 未修改；打包时启用 UTF-8，支持中文文件名和输出路径。
+已在未安装 Python 的 Wine 10.0 Windows 兼容环境中完成功能测试，
+并核对导出的 CSV 与原脚本一致；尚未在原生 Windows 系统实测。
